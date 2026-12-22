@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Treinamento – Portal do Fornecedor: Módulo Warranty</title>
+<meta name="claude:search" content="Treinamento interativo em português para fornecedores usarem o módulo de garantia (Warranty) do Portal do Fornecedor da CNH. Tem lições, simuladores das telas para aceitar, aceitar parcialmente e rejeitar claims, e um quiz final. Parecido com um curso de e-learning corporativo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#efefed;--card:#fff;--ink:#1c1c1c;--mute:#5d5d5d;--red:#c4201f;--redd:#8f1615;--line:#d6d6d2;--ok:#1f7a3a;--okbg:#e4f3e8;--warn:#a65b00;--warnbg:#fdf0d9;--badbg:#fbe3e2;--soft:#f6f6f4;
+font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161616;--card:#222;--ink:#ececec;--mute:#aaa;--red:#e5483f;--redd:#ff7a70;--line:#3a3a3a;--ok:#6fd08a;--okbg:#17301f;--warn:#f0b060;--warnbg:#33260f;--badbg:#3a1a19;--soft:#2a2a2a}}
+:root[data-theme="dark"]{--bg:#161616;--card:#222;--ink:#ececec;--mute:#aaa;--red:#e5483f;--redd:#ff7a70;--line:#3a3a3a;--ok:#6fd08a;--okbg:#17301f;--warn:#f0b060;--warnbg:#33260f;--badbg:#3a1a19;--soft:#2a2a2a}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.5;font-size:16px}
+header{background:#000;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:16px}
+header b{font-size:26px;letter-spacing:1px;border-right:2px solid var(--red);padding-right:16px}
+header span{font-size:15px;opacity:.9}
+nav{display:flex;gap:4px;overflow-x:auto;background:var(--card);border-bottom:1px solid var(--line);padding:0 12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+nav button{border:0;background:none;color:var(--mute);padding:14px 14px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap;border-bottom:3px solid transparent}
+nav button[aria-selected=true]{color:var(--ink);border-color:var(--red);font-weight:600}
+nav button.done::after{content:" ✓";color:var(--ok)}
+main{max-width:1000px;margin:0 auto;padding:22px 16px 60px}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:22px 0 8px}p{margin:8px 0;max-width:70ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:18px;margin:14px 0}
+.tip{border-left:4px solid var(--red);background:var(--soft);padding:10px 14px;margin:14px 0;max-width:75ch}
+ol.steps{padding-left:22px;max-width:75ch}ol.steps li{margin:8px 0}
+.menu{display:grid;gap:8px;max-width:520px}
+.menu button{background:var(--red);color:#fff;border:0;padding:14px;text-align:left;font:inherit;font-weight:600;cursor:pointer}
+.menu button:nth-child(2){background:var(--redd)}.menu button:nth-child(3){background:#3d0c0c}
+.btn{background:var(--red);color:#fff;border:0;padding:9px 16px;font:inherit;font-size:14px;cursor:pointer;border-radius:2px}
+.btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #2a7fff;outline-offset:1px}
+.pies{display:flex;flex-wrap:wrap;gap:24px;justify-content:center}
+.pie{text-align:center;font-size:13px;max-width:200px}
+.pie .p{width:150px;height:150px;border-radius:50%;margin:8px auto}
+.legend{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+.scroll{overflow-x:auto;border:1px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:13px;background:var(--card)}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+th{background:var(--soft);font-size:12px}
+td.n,th.n{text-align:right}
+.ico{border:1px solid var(--line);background:var(--card);color:var(--ink);width:32px;height:32px;margin:0 1px;cursor:pointer;font-size:15px;border-radius:2px}
+.ico.on.a{background:var(--ok);color:#fff;border-color:var(--ok)}.ico.on.p{background:var(--warn);color:#fff;border-color:var(--warn)}.ico.on.r{background:var(--red);color:#fff;border-color:var(--red)}
+.ico:disabled,input:disabled,select:disabled{opacity:.45;cursor:not-allowed}
+td input[type=number]{width:62px}td input[type=text]{width:170px}td select{max-width:200px}
+input,select{font:inherit;font-size:13px;padding:5px;background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.bad{border-color:var(--red)!important;background:var(--badbg)!important}
+.msg{margin:10px 0;padding:10px 14px;border-radius:2px;font-size:14px}
+.msg.err{background:var(--badbg)}.msg.ok{background:var(--okbg)}
+.tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:var(--soft)}
+.tag.Accepted{background:var(--okbg);color:var(--ok)}.tag.Rejected{background:var(--badbg);color:var(--red)}.tag.Partially{background:var(--warnbg);color:var(--warn)}
+dialog{border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:420px;padding:20px}
+dialog::backdrop{background:#0008}
+.q{margin:16px 0}.q label{display:block;padding:8px 10px;border:1px solid var(--line);margin:6px 0;cursor:pointer;border-radius:2px}
+.q label.right{background:var(--okbg);border-color:var(--ok)}.q label.wrong{background:var(--badbg);border-color:var(--red)}
+.foot{display:flex;justify-content:space-between;margin-top:22px;gap:10px}
+.hl{outline:3px solid #2a7fff;outline-offset:2px}
+</style>
+</head>
+<body>
+<header><b>CNH</b><span>Treinamento · Portal do Fornecedor · Módulo Warranty</span></header>
+<nav id="nav" role="tablist"></nav>
+<main id="main"></main>
+
+<dialog id="dlg"><p id="dlgTxt"></p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="dlgYes">Yes</button><button class="btn alt" id="dlgNo">No</button></div></dialog>
+
+<script>
+const CL=["CNH Design Fail (DF)","CNH Incorrect Assembly (IC)","Dealer/Customer Misuse/Bad Maintenance (CU)","Missing or Incomplete CNH Information (IN)"];
+const fmt=n=>n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const $=s=>document.querySelector(s);
+const tabs=["Visão geral","1. Acesso","2. Dashboard","3. Decidir claims","4. Decidir por item","5. Quiz"];
+let cur=0;const done=new Set();
+function go(i){cur=i;done.add(i-1);draw()}
+function draw(){
+ $("#nav").innerHTML=tabs.map((t,i)=>`<button role="tab" aria-selected="${i==cur}" class="${done.has(i)?'done':''}" onclick="go(${i})">${t}</button>`).join("");
+ $("#main").innerHTML="";views[cur]($("#main"));
+ const f=document.createElement("div");f.className="foot";
+ f.innerHTML=(cur>0?`<button class="btn alt" onclick="go(${cur-1})">Voltar</button>`:"<span></span>")+(cur<tabs.length-1?`<button class="btn" onclick="go(${cur+1})">Próxima etapa</button>`:"");
+ $("#main").appendChild(f);window.scrollTo(0,0);
+}
+function ask(txt,cb){$("#dlgTxt").innerHTML=txt;const d=$("#dlg");$("#dlgYes").onclick=()=>{d.close();cb()};$("#dlgNo").onclick=()=>d.close();d.showModal()}
+
+/* ---------- Simulador ---------- */
+function sim(el,rows,opts){
+ const S=rows.map(r=>({...r,d:null,pct:"",cl:"",cm:""}));let locked=false,msg="";
+ function val(s){return s.d=="A"?s.amt:s.d=="R"?0:s.d=="P"&&s.pct!==""?s.amt*(+s.pct)/100:null}
+ function status(){const k=S.map(s=>s.d);return k.every(x=>x=="A")?"Accepted":k.every(x=>x=="R")?"Rejected":"Partially accepted"}
+ function render(){
+  el.innerHTML=`<div class="scroll"><table><thead><tr><th>${opts.col}</th><th>Descrição</th><th class="n">Valor (USD)</th><th>Aceitar / Parcial / Rejeitar</th><th>% aprovado</th><th class="n">Valor aprovado</th><th>Supplier feedback cluster</th><th>Conversation entry</th><th>Status</th></tr></thead><tbody>${
+  S.map((s,i)=>`<tr><td>${s.id}</td><td>${s.desc}</td><td class="n">${fmt(s.amt)}</td>
+  <td>${[["A","✔","Accepted"],["P","%","Partially accepted"],["R","✖","Rejected"]].map(([k,c,t])=>`<button class="ico ${k.toLowerCase()} ${s.d==k?'on':''}" title="${t}" aria-label="${t}" ${locked?'disabled':''} onclick="SIM[${opts.k}].pick(${i},'${k}')">${c}</button>`).join("")}</td>
+  <td><input type="number" min="1" max="99" id="p${opts.k}_${i}" value="${s.pct}" ${s.d=="P"&&!locked?'':'disabled'} oninput="SIM[${opts.k}].set(${i},'pct',this.value)"> %</td>
+  <td class="n" id="v${opts.k}_${i}">${val(s)==null?'':fmt(val(s))}</td>
+  <td><select id="c${opts.k}_${i}" ${s.d&&s.d!="A"&&!locked?'':'disabled'} onchange="SIM[${opts.k}].set(${i},'cl',this.value)"><option value=""></option>${CL.map(c=>`<option ${s.cl==c?'selected':''}>${c}</option>`).join("")}</select></td>
+  <td><input type="text" id="m${opts.k}_${i}" value="${s.cm.replace(/"/g,'&quot;')}" ${s.d&&!locked?'':'disabled'} oninput="SIM[${opts.k}].set(${i},'cm',this.value)"></td>
+  <td>${locked?`<span class="tag ${s.d=='A'?'Accepted':s.d=='R'?'Rejected':'Partially'}">${s.d=='A'?'Accepted':s.d=='R'?'Rejected':'Partially accepted'}</span>`:'<span class="tag">Resubmitted</span>'}</td></tr>`).join("")}</tbody></table></div>
+  ${msg}
+  <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" ${locked?'disabled':''} onclick="SIM[${opts.k}].save()">Save</button><button class="btn alt" onclick="SIM[${opts.k}].reset()">Reiniciar simulação</button></div>`;
+ }
+ SIM[opts.k]={
+  pick(i,k){const s=S[i];s.d=k;if(k=="A")s.pct=100;if(k=="R")s.pct=0;if(k=="P")s.pct="";msg=`<div class="msg ok">${{A:"Aceite total: o percentual foi preenchido com 100%.",R:"Rejeição: o percentual ficou em 0%. Escolha o cluster e escreva a justificativa.",P:"Aceite parcial: digite o percentual aprovado, escolha o cluster e justifique."}[k]}</div>`;render()},
+  set(i,f,v){S[i][f]=v;if(f=="pct"){const x=val(S[i]);$("#v"+opts.k+"_"+i).textContent=x==null?"":fmt(x)}},
+  save(){
+   const errs=[];S.forEach((s,i)=>{
+    if(!s.d)errs.push(`${opts.col} ${s.id}: escolha aceitar, aceitar parcialmente ou rejeitar.`);
+    else{if(s.d=="P"&&!(+s.pct>0&&+s.pct<100))errs.push(`${opts.col} ${s.id}: informe um percentual entre 1 e 99.`);
+     if(s.d!="A"&&!s.cl)errs.push(`${opts.col} ${s.id}: selecione o Supplier feedback cluster.`);
+     if(s.d!="A"&&!s.cm.trim())errs.push(`${opts.col} ${s.id}: escreva a justificativa em Conversation entry.`)}});
+   if(errs.length){msg=`<div class="msg err"><b>Não foi possível salvar:</b><br>${errs.join("<br>")}</div>`;render();return}
+   ask(opts.confirm,()=>{locked=true;const tot=S.reduce((a,s)=>a+val(s),0);
+    msg=`<div class="msg ok"><b>Salvo.</b> ${opts.after(status())} Valor total aprovado: USD ${fmt(tot)}.</div>`;render()})},
+  reset(){S.forEach(s=>{s.d=null;s.pct="";s.cl="";s.cm=""});locked=false;msg="";render()}};
+ render();
+}
+const SIM={};
+
+/* ---------- Telas ---------- */
+const views=[
+function(m){m.innerHTML=`<h1>Como responder às claims de garantia</h1>
+<p>Este treinamento mostra como o fornecedor interage com as claims no módulo Warranty do Portal do Fornecedor CNH. Você vai ler cada etapa e praticar em telas simuladas. Nenhum dado real é alterado.</p>
+<div class="card"><h2 style="margin-top:0">O que você vai aprender</h2><ol class="steps"><li>Entrar no módulo e abrir o acordo de garantia.</li><li>Ler o dashboard de claims.</li><li>Aceitar, aceitar parcialmente e rejeitar claims.</li><li>Avaliar uma claim item a item.</li><li>Testar o que aprendeu no quiz.</li></ol></div>
+<div class="tip">Depois de salvar, a claim muda de status e fica bloqueada para edição, porque o seu feedback segue para o analista da CNH. Revise tudo antes de confirmar.</div>
+<button class="btn" onclick="go(1)">Começar</button>`},
+
+function(m){m.innerHTML=`<h1>1. Acesso ao módulo</h1>
+<p>Na página inicial do Warranty há três opções. Clique em <b>Warranty Claims Management</b> para trabalhar com as claims.</p>
+<div class="card"><div class="menu"><button onclick="step(1)">Warranty Claims Management</button><button onclick="step(2)">Warranty Agreement in Negotiation</button><button onclick="step(3)">Warranty Training</button></div><div id="r"></div></div>
+<ol class="steps"><li>Clique em Warranty Claims Management.</li><li>Na lista de acordos ativos, clique no número do acordo (WA Number / PIP).</li><li>O Claim by claim dashboard abre com o painel das suas claims.</li></ol>
+<div class="tip">O ponto de interrogação no canto superior direito, ou o botão Warranty Training, leva ao material de treinamento do módulo.</div>`;
+ window.step=n=>{const r=$("#r");
+  if(n==1)r.innerHTML=`<h2>Active Warranty Agreement</h2><div class="scroll"><table><tr><th>WA Number / PIP</th><th>Description</th><th>Recovery Method</th><th>Vendor Level</th><th>Valid from</th><th>Valid to</th><th>Feedback Period</th></tr><tr><td><a href="#" onclick="go(2);return false" style="color:var(--red)">0000000005000000000</a></td><td>Training Live</td><td>CBC</td><td>GU</td><td>Nov 11, 2016</td><td>Nov 11, 2025</td><td>150</td></tr></table></div><p>Clique no número do acordo para abrir o dashboard.</p>`;
+  else r.innerHTML=`<div class="msg err">Para este treinamento, escolha Warranty Claims Management.</div>`}},
+
+function(m){m.innerHTML=`<h1>2. Dashboard de claims</h1>
+<p>O dashboard resume a situação das claims do acordo em três gráficos.</p>
+<div class="card"><div class="pies">
+<div class="pie"><b>Claims Open for Supplier review</b><div class="p" style="background:conic-gradient(#14607f 0 35%,#129bd6 35% 100%)"></div><div class="legend"><span><i class="dot" style="background:#14607f"></i>Submitted 18</span><span><i class="dot" style="background:#129bd6"></i>Resubmitted 34</span></div></div>
+<div class="pie"><b>Claims Open for CNH review</b><div class="p" style="background:conic-gradient(#3a9d23 0 3%,#c4201f 3% 4%,#c9c400 4% 100%)"></div><div class="legend"><span><i class="dot" style="background:#c9c400"></i>On hold 79</span><span><i class="dot" style="background:#3a9d23"></i>Partially accepted</span><span><i class="dot" style="background:#c4201f"></i>Rejected</span></div></div>
+<div class="pie"><b>Claims Closed</b><div class="p" style="background:conic-gradient(#c4201f 0 57%,#9b2594 57% 100%)"></div><div class="legend"><span><i class="dot" style="background:#c4201f"></i>Rejected – Closed 195</span><span><i class="dot" style="background:#9b2594"></i>Settled 144</span></div></div></div></div>
+<h2>Tabela por data de submissão do lote</h2>
+<p>Clique em um ano para abrir as datas dos lotes. Clique no número de <b>Submitted</b> ou <b>Resubmitted</b> para analisar as claims pendentes.</p>
+<div class="scroll"><table id="yt"><thead><tr><th>Ano</th><th class="n">Total</th><th class="n">Submitted</th><th class="n">Resubmitted</th><th class="n">On hold</th><th class="n">Rejected – Closed</th><th class="n">Settled</th></tr></thead><tbody></tbody></table></div>
+<div class="tip">Números em vermelho na coluna Submitted ou Resubmitted são claims que esperam a sua resposta.</div>`;
+ const Y=[[2019,65,0,0,0,0,65],[2020,148,10,14,10,69,45],[2021,70,2,7,8,48,5],[2022,20,1,6,7,4,0],[2023,53,0,0,6,34,13],[2024,114,0,7,48,40,16],[2025,6,5,0,0,0,0]];
+ const B=[["Jan 10, 2025",1,1],["Jan 17, 2025",1,1],["Feb 14, 2025",1,1],["Feb 21, 2025",1,1],["Mar 07, 2025",2,1]];
+ const tb=$("#yt tbody");let open=false;
+ function t(){tb.innerHTML=Y.map(y=>`<tr style="background:var(--soft)"><td><button class="ico" style="width:auto;padding:0 8px" onclick="${y[0]==2025?'tg()':''}" ${y[0]==2025?'':'disabled'} aria-label="Expandir ${y[0]}">${y[0]==2025&&open?'−':'+'}</button> ${y[0]}</td>${y.slice(1).map((v,i)=>`<td class="n" style="${(i==1||i==2)&&v?'color:var(--red);font-weight:600':''}">${v}</td>`).join("")}</tr>`+(y[0]==2025&&open?B.map(b=>`<tr><td>${b[0]}</td><td class="n">${b[1]}</td><td class="n" style="color:var(--red)">${b[2]}</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>`).join(""):"")).join("")}
+ window.tg=()=>{open=!open;t()};t()},
+
+function(m){m.innerHTML=`<h1>3. Aceitar, aceitar parcialmente ou rejeitar</h1>
+<p>Na tela <b>Claim Header data</b> cada claim tem três ícones: <b>✔</b> aceitar, <b>%</b> aceitar parcialmente e <b>✖</b> rejeitar.</p>
+<ol class="steps"><li><b>Aceitar:</b> clique em ✔. O campo % aprovado vira 100. Se quiser, escreva uma observação (por exemplo, “Attached report”).</li><li><b>Aceitar parcialmente:</b> clique em %, digite o percentual, escolha o cluster e justifique.</li><li><b>Rejeitar:</b> clique em ✖. O % fica em 0. Escolha o cluster e justifique (por exemplo, “Part return”).</li><li>Clique em <b>Save</b> e confirme em Yes.</li></ol>
+<div class="tip"><b>Anexar documento:</b> clique no número da coluna <i>Other claim documents</i>. Preencha o título (obrigatório), um comentário, escolha o arquivo e clique em Upload. Depois clique em Close.</div>
+<h2>Pratique</h2><p>Aceite a primeira claim, aceite a segunda em 50% e rejeite a terceira. Depois salve.</p>
+<div class="card" id="s1"></div>`;
+ sim($("#s1"),[{id:"724000000000-1",desc:"12345678 PART (Jul 29, 2024)",amt:4660.27},{id:"724000000000-2",desc:"12345678 PART (Mar 23, 2023)",amt:5347.44},{id:"724000000000-3",desc:"12345678 PART (Nov 07, 2022)",amt:5333.81}],
+ {k:0,col:"Claim",confirm:"Are you sure you want to save the changes to the claims?<br>No further updates will be possible.",after:s=>"As claims mudaram de status e ficaram bloqueadas para edição. Seu feedback foi enviado ao analista da CNH."})},
+
+function(m){m.innerHTML=`<h1>4. Decidir item a item</h1>
+<p>Para analisar cada linha de uma claim: marque a caixa de seleção da claim e clique em <b>Go to Details</b>. Abre a tela <b>Claim Detail Data</b>, com cada linha de material (MAT) e mão de obra (FR).</p>
+<ol class="steps"><li>Em cada linha, escolha ✔, % ou ✖.</li><li>Em rejeição ou aceite parcial, o cluster e a justificativa são obrigatórios.</li><li>Clique em Save e confirme. As linhas salvas não aceitam novas alterações.</li></ol>
+<div class="tip">Se uma claim tem um item aceito e outro rejeitado, o resultado dela é <b>Partially accepted</b>.</div>
+<h2>Pratique</h2><p>Rejeite o item de material de 34.892,40 por falta de manutenção (cluster Dealer/Customer Misuse), aceite o outro material, aceite a primeira mão de obra em 30% e as demais em 100%.</p>
+<div class="card" id="s2"></div>`;
+ sim($("#s2"),[{id:"MAT-1",desc:"12345678 PART (qtd 4,00)",amt:34892.40},{id:"MAT-2",desc:"12345678 PART (qtd 1,00)",amt:1273.60},{id:"FR-1",desc:"-12345AB67 LABOUR",amt:30},{id:"FR-2",desc:"-12345AB67 LABOUR",amt:1880},{id:"FR-3",desc:"-12345AB67 LABOUR",amt:30}],
+ {k:1,col:"Item",confirm:"You are updating several entries on this screen, no further updates will be possible for those lines. Are you sure?",after:s=>`A claim voltou ao Claim Header data com o status <b>${s}</b>.`})},
+
+function(m){
+ const Q=[["Qual ícone você usa para aceitar parcialmente uma claim?",["✔","%","✖"],1,"O ícone de porcentagem permite informar o percentual aprovado."],
+ ["O que acontece com o campo % aprovado ao clicar em ✔?",["Fica em 0","É preenchido com 100","Fica em branco"],1,"Aceite total preenche 100%."],
+ ["Ao rejeitar uma claim, o que é obrigatório informar?",["Somente o comentário","Cluster de feedback e justificativa","Nada, basta clicar em ✖"],1,"Rejeição e aceite parcial exigem cluster e justificativa em Conversation entry."],
+ ["O que acontece depois de salvar e confirmar com Yes?",["Você pode editar de novo","A claim fica bloqueada e segue para o analista da CNH","A claim é excluída"],1,"O sistema avisa que não serão possíveis novas atualizações."],
+ ["Como abrir o detalhe item a item de uma claim?",["Marcar a claim e clicar em Go to Details","Clicar em Cancel","Clicar em Approve All"],0,"Go to Details abre a tela Claim Detail Data."],
+ ["Uma claim tem um item aceito e outro rejeitado. Qual é o resultado?",["Accepted","Rejected","Partially accepted"],2,"Aceitar um item e rejeitar outro resulta em aceite parcial."],
+ ["Qual campo é obrigatório ao anexar um documento?",["Comment","Document title","Nenhum"],1,"O título do documento é obrigatório; o campo fica vermelho se estiver vazio."]];
+ let ans={};
+ function r(){const n=Object.keys(ans).length;const sc=Object.entries(ans).filter(([i,v])=>v==Q[i][2]).length;
+  m.innerHTML=`<h1>5. Quiz final</h1><p>Responda as ${Q.length} perguntas. O feedback aparece na hora.</p>`+Q.map((q,i)=>`<div class="card q"><b>${i+1}. ${q[0]}</b>${q[1].map((o,j)=>`<label class="${ans[i]!==undefined?(j==q[2]?'right':ans[i]==j?'wrong':''):''}"><input type="radio" name="q${i}" ${ans[i]!==undefined?'disabled':''} ${ans[i]==j?'checked':''} onchange="pk(${i},${j})"> ${o}</label>`).join("")}${ans[i]!==undefined?`<div class="msg ${ans[i]==q[2]?'ok':'err'}">${ans[i]==q[2]?'Correto. ':'Não foi dessa vez. '}${q[3]}</div>`:''}</div>`).join("")+
+  (n==Q.length?`<div class="card"><h2 style="margin-top:0">Resultado: ${sc} de ${Q.length}</h2><p>${sc==Q.length?"Você concluiu o treinamento com nota máxima.":sc>=5?"Bom resultado. Revise as perguntas erradas.":"Revise as etapas 3 e 4 e tente de novo."}</p><button class="btn" onclick="ans={};render5()">Refazer quiz</button></div><p>Dúvidas? Escreva para supplierwarranty@cnh.com.</p>`:"");}
+ window.pk=(i,j)=>{ans[i]=j;r();};window.render5=()=>{ans=window.ans={};r()};r()}
+];
+draw();
+</script>
+</body>
+</html>
